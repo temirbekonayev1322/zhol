@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Жол: путешествия по Казахстану</title>
+  <meta name="description" content="Чарын, Кольсай, Бозжыра и Туркестан: что посмотреть, когда ехать и как собрать поездку.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-place="charyn">
+
+  <!-- Главный экран -->
+  <section class="hero" id="top">
+    <div class="scene" id="scene" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="logo" href="#top">Жол</a>
+      <nav aria-label="Разделы сайта">
+        <a href="#places">Места</a>
+        <a href="#season">Когда ехать</a>
+        <a href="#plan">Собрать поездку</a>
+      </nav>
+    </header>
+
+    <div class="hero-text">
+      <h1>Выбери свой Казахстан</h1>
+      <div id="hero-info" aria-live="polite">
+        <h2 id="hero-name"></h2>
+        <p id="hero-lead"></p>
+      </div>
+      <button class="button" id="hero-add" type="button"></button>
+    </div>
+
+    <div class="switcher" id="switcher" role="group" aria-label="Выбор места"></div>
+  </section>
+
+  <main>
+    <!-- Места -->
+    <section class="block" id="places">
+      <h2>Четыре места, ради которых стоит ехать</h2>
+      <div id="place-list"></div>
+    </section>
+
+    <!-- Когда ехать -->
+    <section class="block season" id="season">
+      <div>
+        <h2>Когда ехать</h2>
+        <p>Подвигай ползунок и посмотри, куда лучше отправиться в этом месяце.</p>
+      </div>
+      <div>
+        <label class="month" for="month">Месяц: <output id="month-name" for="month"></output></label>
+        <input type="range" id="month" min="0" max="11" step="1">
+        <ul class="season-list" id="season-list" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <!-- Собрать поездку -->
+    <section class="block" id="plan">
+      <h2>Собери поездку</h2>
+      <p>Укажи, сколько дней хочешь провести в каждом месте. Дорогу между регионами считай отдельно.</p>
+      <div class="plan">
+        <div id="plan-rows"></div>
+        <div class="plan-result" aria-live="polite">
+          <p class="plan-total" id="plan-total"></p>
+          <p id="plan-text"></p>
+          <button class="button" id="plan-copy" type="button">Скопировать план</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Жол по-казахски значит «дорога». Учебный проект, 2026.</p>
+    <a href="#top">Наверх</a>
+    <p class="credits" id="credits"></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

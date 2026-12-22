@@ -1,0 +1,181 @@
+/* Цвета каждого места. Атрибут data-place меняет script.js */
+[data-place="charyn"]    { --fore: #3D1712; --ink: #35141C; --accent: #9A4130; --page: #FBF6F4; --tint: #F2E1DB; }
+[data-place="kolsai"]    { --fore: #06302F; --ink: #0B2F2C; --accent: #0F6F70; --page: #F1F9F7; --tint: #D5EDEA; }
+[data-place="bozzhyra"]  { --fore: #2A2A1C; --ink: #2B2A1C; --accent: #6B6230; --page: #F8F8F4; --tint: #E8E7DA; }
+[data-place="turkestan"] { --fore: #0E1F4A; --ink: #111A42; --accent: #1F4BA5; --page: #F3F5FC; --tint: #DEE4F6; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font: 400 1.125rem/1.6 "Golos Text", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  transition: background-color .6s, color .6s;
+}
+h1, h2, h3, .logo, .plan-total { font-family: "Unbounded", "Golos Text", sans-serif; font-weight: 600; text-wrap: balance; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.button {
+  min-height: 52px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.button:hover { background: var(--fore); }
+.button:disabled { opacity: .45; cursor: default; }
+
+/* ---------- Главный экран ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100svh, 720px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--fore);
+  color: #fff;
+  transition: background-color .6s, color .6s;
+}
+.scene { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.04;
+  translate: calc(var(--shift, 0) * -24px) 0;
+  transition: translate .4s ease-out;
+  animation: rise 1s cubic-bezier(.2, .8, .2, 1);
+}
+/* Фото открывается снизу вверх */
+@keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+/* Затемнение слева и снизу, чтобы текст читался на любом фото */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--fore) 80%, transparent), transparent 24%),
+    linear-gradient(to top, var(--fore), transparent 26%),
+    linear-gradient(to right, color-mix(in srgb, var(--fore) 88%, transparent), color-mix(in srgb, var(--fore) 62%, transparent) 38%, transparent 72%);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 28px clamp(20px, 5vw, 72px);
+}
+.logo { font-size: 1.5rem; text-decoration: none; }
+.nav nav { display: flex; gap: 32px; }
+.nav nav a { text-decoration: none; font-weight: 500; }
+.nav nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+.hero-text { padding: clamp(16px, 5vh, 56px) clamp(20px, 5vw, 72px); max-width: 760px; }
+.hero-text h1 { font-size: clamp(2.1rem, 4.6vw, 4.1rem); line-height: 1.12; letter-spacing: -.02em; }
+.hero-text h2 { margin-top: 32px; font-size: 1.35rem; line-height: 1.3; }
+.hero-text p { max-width: 26em; margin: 8px 0 28px; }
+.hero .button { background: #fff; color: var(--fore); }
+.hero .button:hover { background: var(--tint); }
+
+.switcher {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: auto;
+  padding: 0 clamp(20px, 5vw, 72px) 24px;
+  color: #fff;
+}
+.switcher button {
+  min-height: 56px;
+  padding: 14px 0;
+  border: 0;
+  border-top: 4px solid rgb(255 255 255 / .35);
+  background: none;
+  text-align: left;
+  font-weight: 500;
+}
+.switcher button:hover { border-color: rgb(255 255 255 / .7); }
+.switcher button[aria-pressed="true"] { border-color: #fff; font-weight: 600; }
+
+/* На широком экране мавзолей сдвинут вправо, чтобы купол не попадал под заголовок */
+@media (min-width: 821px) {
+  .scene img[src*="turkestan"] { left: 22%; width: 78%; }
+  [data-place="turkestan"] .hero::after {
+    background:
+      linear-gradient(to top, var(--fore), transparent 26%),
+      linear-gradient(to right, var(--fore) 23%, color-mix(in srgb, var(--fore) 55%, transparent) 42%, transparent 62%);
+  }
+}
+
+/* ---------- Разделы ---------- */
+.block { max-width: 1440px; margin: 0 auto; padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 72px) 0; }
+.block > h2, .season h2 { max-width: 20em; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.2; }
+.block > p, .season p { max-width: 34em; margin-top: 16px; }
+
+.place {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  margin-top: 64px;
+  color: var(--ink);
+}
+.place-picture { display: block; width: 100%; height: 420px; object-fit: cover; }
+.place h3 { font-size: 1.5rem; line-height: 1.3; margin-bottom: 12px; }
+.place dl { margin: 24px 0; }
+.place dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.place dd { font-weight: 600; text-align: right; }
+.place summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.place details p { margin-top: 8px; }
+
+.season { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 6vw, 96px); }
+.month { font-size: 1.25rem; font-weight: 600; }
+input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cursor: pointer; }
+.season-list { list-style: none; padding: 0; margin-top: 12px; }
+.season-list li { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; padding: 14px 18px; border-radius: 4px; transition: background-color .3s, color .3s; }
+.season-list li[data-level="0"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); }
+.season-list li[data-level="1"] { background: var(--tint); }
+.season-list li[data-level="2"] { background: var(--accent); color: #fff; font-weight: 600; }
+
+.plan { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 5vw, 72px); margin-top: 40px; }
+.plan-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.stepper { display: flex; align-items: center; }
+.stepper output { width: 48px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stepper button { width: 44px; height: 44px; border: 0; border-radius: 4px; background: var(--tint); font-size: 1.3rem; line-height: 1; }
+.stepper button:hover { background: var(--accent); color: #fff; }
+.plan-result { padding: 32px; border-radius: 4px; background: var(--tint); align-self: start; }
+.plan-total { font-size: 2.4rem; line-height: 1.2; }
+#plan-text { margin: 12px 0 24px; white-space: pre-line; }
+
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; margin-top: clamp(64px, 9vw, 120px); padding: 36px clamp(20px, 5vw, 72px); background: var(--fore); color: #fff; }
+.credits { flex-basis: 100%; font-size: .95rem; opacity: .85; }
+
+/* ---------- Телефон и планшет ---------- */
+@media (max-width: 820px) {
+  .hero { min-height: 100svh; }
+  .hero::after { background: linear-gradient(to top, var(--fore), transparent 30%), linear-gradient(to bottom, color-mix(in srgb, var(--fore) 90%, transparent), color-mix(in srgb, var(--fore) 70%, transparent) 50%, transparent 78%); }
+  .hero-text { padding-bottom: 220px; }
+  .nav nav { gap: 18px; font-size: .95rem; }
+  .nav nav a:last-child { display: none; }
+  .hero-text h2 { margin-top: 20px; }
+  .switcher { padding-bottom: 8px; gap: 8px; }
+  .switcher button { font-size: .85rem; padding: 10px 0; }
+  .place, .season, .plan { grid-template-columns: 1fr; }
+  .place-picture { height: 280px; }
+}
+
+/* Для тех, кто отключил анимации в системе */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, .scene img { animation: none; transition: none; }
+}
